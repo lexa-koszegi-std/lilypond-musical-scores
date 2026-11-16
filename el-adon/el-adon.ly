@@ -6,7 +6,7 @@
 \paper {
   indent = 0\mm
   ragged-right = ##f
-  ragged-last = ##f
+  ragged-last = ##t
   system-system-spacing.basic-distance = 15
 }
 
@@ -26,6 +26,8 @@
       \new Voice = "melody" {
         \relative c' {
           \key c \rast
+          \time 6/8
+          \tempo 4. = 60
 
           % Portamento line appearance
           \override Glissando.style = #'line
@@ -34,19 +36,49 @@
           \override Glissando.bound-details.left.padding = #0.5
           \override Glissando.bound-details.right.padding = #0.1
 
-          \cadenzaOn
+          % \cadenzaOn
 
           % El adon
-        
-          c4 d4 eqf!2 c8([ d8 eqf!8]) f4 f4 eqf!4 d4 eqf!2\prall
 
+          % Bar 1
+          c8[ d8 eqf!8~ ] eqf4. |
 
+          % Bar 2
+          r4. c8([ d16 eqf!16 f8~ ]) |
 
-          \cadenzaOff
+          % Bar 3
+          f4.~ f4 f8 |
+
+          % Bar 4
+          eqf!8[ d8 ] eqf8~\prall eqf4. |
+
+          % Bar 5
+          r2. |
+
+          % Bar 6
+          c8([ d8 eqf!8]) f4.~\prall |
+
+          % Bar 7
+          f4. eqf!16 eqf16 f8 g8~ |
+
+          % Bar 8
+          g4. g4 r8 | 
+          \break
+
+          % Bar 9
+          g8 g8 f8 g8 a16 bf16 a8~ |
+
+          % Bar 10
+          a4. a16 a16 bf8 a8 g8~ |
+
+          % Bar 11
+          g4. r4. |
+
 
         %   \bar "||"
         %   \time 6/8
 
+          % \cadenzaOff
 
           % Bar 1
 

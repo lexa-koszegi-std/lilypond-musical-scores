@@ -13,8 +13,8 @@
 \header {
   title = "Yā Yaḥid Ram leʿOlam (WIP)"
   % composer = \markup { \fontsize #-2 "" }
-  % piece = \markup { \fontsize #-2 "" }
-  poet = \markup { \fontsize #-2 "Maqam: Bayati(?) on D" }
+  poet = \markup { \fontsize #-2 "Maqām: Bayātī(?) on D" }
+  piece = \markup { \fontsize #-2 "Iqāʿ: Ayyub" }
 }
 
 \score {
