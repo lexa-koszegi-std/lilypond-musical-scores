@@ -6,7 +6,7 @@
 \paper {
   indent = 0\mm
   ragged-right = ##f
-  ragged-last = ##t
+  ragged-last = ##f
   system-system-spacing.basic-distance = 15
 }
 
@@ -14,8 +14,8 @@
   title = "El Adon"
   % misusing header fields until I can figure out how to code custom ones in Lilypond
   composer = \markup { \fontsize #-2 "Piyyut (author unknown)" }
-  piece = \markup { \fontsize #-2 "Music by Levana Ronit Koszegi" }
-  poet = \markup { \fontsize #-2 "Maqam: Rast (or maybe Sikah" }
+  piece = \markup { \fontsize #-2 "Music by Lexa Koszegi" }
+  poet = \markup { \fontsize #-2 "Maqamat: Sikah, Rast, Nahawand, Nikriz" }
 }
 
 \score {
@@ -23,7 +23,7 @@
     \new Staff \with {
       midiInstrument = "oboe"
     } {
-      \new Voice = "melody" {
+      \new Voice = "taqsim" {
         \relative c' {
           \key c \rast
           \time 6/8
@@ -36,62 +36,122 @@
           \override Glissando.bound-details.left.padding = #0.5
           \override Glissando.bound-details.right.padding = #0.1
 
-          % \cadenzaOn
+          \omit Staff.TimeSignature
+          \cadenzaOn
+          \mark \markup \tiny \italic "Taqsim, freely"
+          
+          % Free-time taqsim intro
 
-          % El adon
+          % Jins Sikah
+          c8[ d8 ] eqf!4\prall eqf!8 g4 f4\prall eqf!8[ d8 c8 d8] eqf!4\fermata r4.
 
-          % Bar 1
-          c8[ d8 eqf!8~ ] eqf4. |
+          c8[ d8 ] eqf4.\fermata r4.
 
-          % Bar 2
-          r4. c8([ d16 eqf!16 f8~ ]) |
+          c8[ d16 eqf!16]
 
-          % Bar 3
-          f4.~ f4 f8 |
+          f4. r4.
 
-          % Bar 4
-          eqf!8[ d8 ] eqf8~\prall eqf4. |
+          eqf!8[ d8 ] eqf4.\fermata\prall
 
-          % Bar 5
-          r2. |
+          r2.
 
-          % Bar 6
-          c8([ d8 eqf!8]) f4.~\prall |
+          c8([ d8 eqf!8]) f2.\prall
 
-          % Bar 7
-          f4. eqf!16 eqf16 f8 g8~ |
+          eqf!16[ f8 ] g2
 
-          % Bar 8
-          g4. g4 r8 | 
+          r4 \bar "|" 
           \break
 
-          % Bar 9
-          g8 g8 f8 g8 a16 bf16 a8~ |
+          g8[ g8 f8 g8] a16[ bf16 ] a4.
 
-          % Bar 10
-          a4. a16 a16 bf8 a8 g8~ |
+          a16[ a16 ] bf8[ a8 g8~ ]
 
-          % Bar 11
-          g4. r4. |
+          g4. f8[ eqf!8] 
 
+          \mark \markup \fill-line {
+            \null
+            \tiny \italic "Taqsim continues — to be continued"
+          }          
+          
+          % Taqsim 12
+          r2. %|
 
-        %   \bar "||"
-        %   \time 6/8
+          % Taqsim 13–16 not yet composed
 
-          % \cadenzaOff
-
-          % Bar 1
-
-
+          \cadenzaOff
+          \bar "||"
+          \break
         }
       }
-    }
+    %   \new Voice = "melody" {
+    %     \relative c' {
+    %       \key c \rast
+    %       \undo \omit Staff.TimeSignature
+    %       \time 6/8
+    %       \tempo 4. = 60
 
-    \new Lyrics \lyricsto "melody" {
-      % Add the syllables here, separated by spaces.
+    %       % Metered melody begins
+    %       % Bar 1
+    %       c8[ d8 eqf!8~ ] eqf4.  \bar "|"
 
-    %   % System 1
-    %   Yah ri- bon ʿa- lam we ʿal- ma- ya
+    %       % Bar 2
+    %       c8([ d16 eqf!16 ]) f4. \bar "|"
+
+    %       % Bar 3
+    %       f4. eqf!8[ d8 eqf8~\prall ] \bar "|"
+
+    %       % Bar 4
+    %       eqf!8[ d8 ] eqf8~\prall eqf4. \bar "|"
+    %       \break
+
+    %       % Bar 5
+    %       c8([ d8 eqf!8]) f4.~\prall \bar "|"
+
+    %       % Bar 6
+    %       f4. eqf!16 eqf16 f8 g8~ \bar "|"
+
+    %       % Bar 7
+    %       g4. g4 r8 \bar "|"
+
+    %       % Bar 8
+    %       g8 g8 f8 g8 a16 bf16 a8~ \bar "|"
+    %       \break
+
+
+    %       % Bar 9
+    %       a4. a16 a16 bf8 a8 g8~ \bar "|"
+
+    %       % Bar 10
+    %       g4. r4. \bar "|"
+
+    %       % Bar 11
+    %       s2. \bar "|"
+
+    %       % Bar 12
+    %       s2. \bar "|" 
+    %       \break
+
+    %        % Bar 13
+    %       s2. \bar "|"          
+
+    %        % Bar 14
+    %       s2. \bar "|"           
+
+    %        % Bar 15
+    %       s2. \bar "|"           
+
+    %        % Bar 16
+    %       s2. \bar "|"    
+
+    %     }
+    %   }
+    % }
+
+    % \new Lyrics \lyricsto "melody" {
+    % % Add the syllables here, separated by spaces.
+
+    % % System 1
+    % El a- don al- kol ha- ma- a- sim
       
     %   % System 2
     %   Ant hu mal- ka me- lekh mal- kha- ya
