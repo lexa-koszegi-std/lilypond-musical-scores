@@ -1,0 +1,24 @@
+Primarily for taqsim lead sheets / seyir roadmaps
+
+CAPITAL = emphasized (score as whole notes)
+(CAPITAL) = emphasized briefly (score as half notes)
+lowercase = steps between emphasized notes (score as quarter notes)
+(lowercase) = passing notes (brief, score as 8th notes)
+((lowercase)) = very brief, score as 16h notes or grace notes
+
+/ phrase breaks
+– pauses
+— = long pauses
+
+Note suffixes:
+f = flat
+qf = quarter flat
+tqf = three-quarter flat
+s = sharp
+qs = quarter sharp
+tqs = three-quarter sharp
+
+
+Example for Maqam Sikah:
+
+c (d) Eqf – (d) eqf (f) G / (d) eqf f G a bqf C / bqf d C d eqf
