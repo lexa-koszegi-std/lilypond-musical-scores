@@ -25,9 +25,9 @@
     } {
       \new Voice = "taqsim" {
         \relative c' {
-          \key c \rast
-          \time 6/8
-          \tempo 4. = 60
+          \key eqf \sikah
+          \time 4/4
+          \tempo 2 = 60
 
           % Portamento line appearance
           \override Glissando.style = #'line
@@ -43,7 +43,7 @@
           % Free-time taqsim intro
 
           % Jins Sikah
-          c8[ d8 ] eqf!4\prall eqf!8 g4 f4\prall eqf!8[ d8 c8 d8] eqf!4\fermata r4.
+          c8[ d8 ] eqf!4\prall r4 eqf!8 g4 f4\prall eqf!8[ d8 c8 d8] eqf!4\fermata r4.
 
           c8[ d8 ] eqf4.\fermata r4.
 
@@ -53,7 +53,8 @@
 
           eqf!8[ d8 ] eqf4.\fermata\prall
 
-          r2.
+          r2. \bar "|" 
+          \break
 
           c8([ d8 eqf!8]) f2.\prall
 
@@ -70,103 +71,97 @@
 
           \mark \markup \fill-line {
             \null
-            \tiny \italic "Taqsim continues — to be continued"
+            \tiny \italic "Taqsim conclusion yet to be scored"
           }          
-          
-          % Taqsim 12
-          r2. %|
 
-          % Taqsim 13–16 not yet composed
+          r2.
+
+          % Taqsim conclusion
 
           \cadenzaOff
-          \bar "||"
+          \bar "|"
           \break
         }
       }
-    %   \new Voice = "melody" {
-    %     \relative c' {
-    %       \key c \rast
-    %       \undo \omit Staff.TimeSignature
-    %       \time 6/8
-    %       \tempo 4. = 60
+      \new Voice = "melody" {
+        \relative c' {
+          \key c \rast
+          \undo \omit Staff.TimeSignature
+          \time 4/4
+        \set Score.currentBarNumber = #1
+          \tempo 4 = 90
 
-    %       % Metered melody begins
-    %       % Bar 1
-    %       c8[ d8 eqf!8~ ] eqf4.  \bar "|"
+          % Metered melody begins
+          % Bar 1
+          \grace { ds!16( } eqf!4 ) eqf8 eqf4 eqf8[ eqf8 eqf8 ] |
 
-    %       % Bar 2
-    %       c8([ d16 eqf!16 ]) f4. \bar "|"
+          % Bar 2
+          f8[ g8( f8 )] eqf!4 r8 f8[( g8 ]) |
 
-    %       % Bar 3
-    %       f4. eqf!8[ d8 eqf8~\prall ] \bar "|"
+          % Bar 3
+          a8 bqf!8 bqf8 bqf8 a4 bqf8 a8 |  
+          \break
 
-    %       % Bar 4
-    %       eqf!8[ d8 ] eqf8~\prall eqf4. \bar "|"
-    %       \break
+          % Bar 4
+          g8[( a8 ) g8 ] f8[ g8( f8 )] eqf!4 ]
 
-    %       % Bar 5
-    %       c8([ d8 eqf!8]) f4.~\prall \bar "|"
+          % Bar 5
+          f8[( g8 f8 )] g8[( a8 ) g8 ] bqf!8 c8 | 
 
-    %       % Bar 6
-    %       f4. eqf!16 eqf16 f8 g8~ \bar "|"
+          % Bar 6
+          c8[( d8 ) eqf!8( ] d8[ c8 d8 )] bf!8 c8\fermata |
+          \break
 
-    %       % Bar 7
-    %       g4. g4 r8 \bar "|"
+          % Bar 7
+          g8 c4 d16 c16 bf!8 c8( a8\prall g8 ) |
 
-    %       % Bar 8
-    %       g8 g8 f8 g8 a16 bf16 a8~ \bar "|"
-    %       \break
+          % Bar 8
+          g8\prall f8( g8 f8 eqf!8 ) f8( d8 ) c8\fermata | 
 
 
-    %       % Bar 9
-    %       a4. a16 a16 bf8 a8 g8~ \bar "|"
+          % % Bar 9
+          % a4. a16 a16 bf8 a8 g8~ \bar "|"
 
-    %       % Bar 10
-    %       g4. r4. \bar "|"
+          % % Bar 10
+          % g4. r4. \bar "|"
 
-    %       % Bar 11
-    %       s2. \bar "|"
+          % % Bar 11
+          % s2. \bar "|"
 
-    %       % Bar 12
-    %       s2. \bar "|" 
-    %       \break
+          % % Bar 12
+          % s2. \bar "|" 
+          % \break
 
-    %        % Bar 13
-    %       s2. \bar "|"          
+          %  % Bar 13
+          % s2. \bar "|"          
 
-    %        % Bar 14
-    %       s2. \bar "|"           
+          %  % Bar 14
+          % s2. \bar "|"           
 
-    %        % Bar 15
-    %       s2. \bar "|"           
+          %  % Bar 15
+          % s2. \bar "|"           
 
-    %        % Bar 16
-    %       s2. \bar "|"    
+          %  % Bar 16
+          % s2. \bar "|"    
 
-    %     }
-    %   }
-    % }
+        }
+      }
+    }
 
-    % \new Lyrics \lyricsto "melody" {
-    % % Add the syllables here, separated by spaces.
+    \new Lyrics \lyricsto "melody" {
+    % Add the syllables here, separated by spaces.
 
-    % % System 1
-    % El a- don al- kol ha- ma- a- sim
-      
-    %   % System 2
-    %   Ant hu mal- ka me- lekh mal- kha- ya
+    % Verse 1
+    El a- don al kol ha- ma- ʿa- sim
 
-    %   % System 3
-    %   ՙO- va- dei ge- vur- takh we- tim- ha- ya
-      
-    %   % System 4
-    %   She- far- ko- da- mai le- ha- ha- wa- ya
+    % Verse 2
+    ba- ruch u- me- vo- rach be fi kol ha- ne- sha- mah
+    
+    % Verse 3
+    gad- lu we- tu- vo ma- lei o- lam
 
-    %   %System 5
-    %   Yah ri- bon ʿa- lam we ʿal- ma- ya
-      
-    %   % System 2
-    %   Ant hu mal- ka me- lekh mal- kha- ya
+    % Verse 4
+    da- ʿat we- te- vu- nah so-ve- vim ho- do
 
     }
   >>
